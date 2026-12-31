@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 
 const CPU_SERIES = [
   { time: '00:00', cpu: 34, latency: 18 },
@@ -62,9 +63,7 @@ export function DashboardPreview() {
           <div className="lg:col-span-7">
             <SectionLabel className="mb-6">05 / UNIFIED OPERATIONS</SectionLabel>
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-              Know what
-              <br />
-              your cloud is doing.
+              <VerticalCutReveal text={'Know what\nyour cloud is doing.'} />
             </h2>
           </div>
           <div className="lg:col-span-5">

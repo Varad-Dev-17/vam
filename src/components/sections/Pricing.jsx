@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
 import { Button } from '../ui/Button';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import { ENGAGEMENT_MODELS } from '../../data/pricing';
 
 export function Pricing() {
@@ -17,9 +18,7 @@ export function Pricing() {
           <div>
             <SectionLabel className="mb-6">07 / HOW WE WORK</SectionLabel>
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-              Engagements built
-              <br />
-              around your roadmap.
+              <VerticalCutReveal text={'Engagements built\naround your roadmap.'} />
             </h2>
             <p className="mt-4 max-w-[48ch] text-base text-[var(--secondary-text)]">
               Every cloud environment is scoped to your workloads, compliance
@@ -31,6 +30,16 @@ export function Pricing() {
             SCOPED TO YOUR AWS / AZURE / GCP FOOTPRINT
           </div>
         </div>
+
+        {/* Principal Architecture Studio Photography */}
+        <figure className="mb-10 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+          <img
+            src="/images/architecture-team.jpg"
+            alt="Two cloud engineers reviewing multi-cloud network topology on a studio display"
+            decoding="async"
+            className="h-[220px] w-full object-cover sm:h-[280px]"
+          />
+        </figure>
 
         {/* Editorial Engagement Comparison Grid */}
         <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] lg:grid-cols-3">

@@ -65,14 +65,13 @@ export function App() {
       const sections = gsap.utils.toArray('[data-reveal]');
       sections.forEach((section) => {
         gsap.from(section, {
-          y: 24,
-          opacity: 0,
-          duration: 0.7,
+          y: 16,
+          duration: 0.6,
           ease: 'power2.out',
-          clearProps: 'transform,opacity',
+          clearProps: 'transform',
           scrollTrigger: {
             trigger: section,
-            start: 'top 86%',
+            start: 'top 92%',
             once: true,
           },
         });

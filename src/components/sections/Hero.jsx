@@ -4,7 +4,8 @@ import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { SectionLabel } from '../ui/SectionLabel';
 import { Magnetic } from '../ui/MotionPrimitives';
-import { GlobeScene } from '../../three/GlobeScene';
+import { LetterSwap } from '../fancy/LetterSwap';
+import { CloudFabric3D } from '../../three/CloudFabric3D';
 
 const HERO_TRANSITION = {
   duration: 0.65,
@@ -74,11 +75,11 @@ export function Hero() {
             >
               <Magnetic>
                 <Button href="#cta" variant="primary" size="lg">
-                  Book a discovery call ↗
+                  <LetterSwap label="Book a discovery call" /> ↗
                 </Button>
               </Magnetic>
               <Button href="#products" variant="secondary" size="lg">
-                Explore services
+                <LetterSwap label="Explore services" />
               </Button>
             </motion.div>
 
@@ -96,14 +97,14 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right 50–55%: Interactive Cobe 3D Globe */}
+          {/* Right 50–55%: Interactive 3D Multi-Cloud Compute Lattice */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="relative flex h-[360px] w-full items-center justify-center sm:h-[440px] lg:col-span-6 lg:h-[620px]"
+            className="relative flex h-[360px] w-full items-center justify-center sm:h-[440px] lg:col-span-6 lg:h-[580px]"
           >
-            <GlobeScene />
+            <CloudFabric3D />
           </motion.div>
         </div>
       </Container>

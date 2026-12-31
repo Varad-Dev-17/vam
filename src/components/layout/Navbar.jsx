@@ -33,7 +33,7 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-[var(--z-nav)] border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
         scrolled
-          ? 'border-[var(--border)]/65 bg-[var(--background)]/40 backdrop-blur-[4px] shadow-[0_4px_24px_rgba(0,0,0,0.22),inset_0_-1px_0_rgba(242,245,241,0.06)]'
+          ? 'border-[var(--border)]/65 bg-[var(--background)]/40 backdrop-blur-[4px] nav-scrolled'
           : 'border-transparent bg-transparent'
       }`}
     >
@@ -55,7 +55,7 @@ export function Navbar() {
               href={item.href}
               className={`text-sm font-medium transition-colors duration-200 hover:text-[var(--primary-text)] ${
                 scrolled
-                  ? 'text-[var(--primary-text)]/90 drop-shadow-[0_1px_2px_rgba(0,0,0,0.65)]'
+                  ? 'text-[var(--primary-text)]/90 nav-link-scrolled'
                   : 'text-[var(--secondary-text)]'
               }`}
             >
@@ -93,7 +93,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="border-t border-[var(--border)] bg-[var(--background)] px-5 py-6 md:hidden"
+            className="t-dropdown-origin border-t border-[var(--border)] bg-[var(--background)] px-5 py-6 md:hidden"
           >
             <nav className="flex flex-col gap-1" aria-label="Mobile Primary">
               {NAV_LINKS.map((item) => (

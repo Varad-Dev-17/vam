@@ -2,6 +2,7 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import { SECURITY_CAPABILITIES } from '../../data/products';
 
 export function Security() {
@@ -18,15 +19,23 @@ export function Security() {
             <div>
               <SectionLabel className="mb-6">06 / SECURITY BY DESIGN</SectionLabel>
               <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-                Built to protect.
-                <br />
-                Ready to scale.
+                <VerticalCutReveal text={'Built to protect.\nReady to scale.'} />
               </h2>
               <p className="mt-6 max-w-[42ch] text-base leading-relaxed text-[var(--secondary-text)]">
                 We harden IAM, network boundaries, and encryption across AWS,
                 Azure, and Google Cloud from day one.
               </p>
             </div>
+
+            {/* Editorial SRE Operations Photography */}
+            <figure className="mt-10 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              <img
+                src="/images/sre-workspace.jpg"
+                alt="Site reliability engineering dual-monitor workstation displaying network telemetry and topology"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
 
             {/* Minimal Technical Isolation Boundary Visualization */}
             <div

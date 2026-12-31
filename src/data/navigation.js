@@ -12,6 +12,8 @@ export const TRUST_COMPANIES = [
   'GOOGLE CLOUD',
   'KUBERNETES',
   'CLOUDFLARE',
+  'TERRAFORM',
+  'DOCKER',
 ];
 
 export const FOOTER_COLUMNS = [

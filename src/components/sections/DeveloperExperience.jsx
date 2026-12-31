@@ -5,6 +5,7 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 import clsx from 'clsx';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import {
   CodeBlock,
   CodeBlockCopyButton,
@@ -112,9 +113,7 @@ export function DeveloperExperience() {
           <div className="lg:col-span-5">
             <SectionLabel className="mb-6">04 / INFRASTRUCTURE AS CODE</SectionLabel>
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-              From idea
-              <br />
-              to live in minutes.
+              <VerticalCutReveal text={'From idea\nto live in minutes.'} />
             </h2>
             <p className="mt-6 max-w-[44ch] text-base leading-relaxed text-[var(--secondary-text)]">
               We codify Terraform modules, Kubernetes clusters, and CI/CD
@@ -137,6 +136,16 @@ export function DeveloperExperience() {
                 </div>
               ))}
             </div>
+
+            {/* Minimalist Engineering Desk Photography */}
+            <figure className="mt-8 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+              <img
+                src="/images/devops-terminal-desk.jpg"
+                alt="Dark anodized aluminum mechanical keyboard and trackpad on a matte slate engineering desk"
+                decoding="async"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </figure>
           </div>
 
           {/* Right: Kibo UI CodeBlock with Shiki + CLI Terminal */}

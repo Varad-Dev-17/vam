@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Check, Copy } from 'lucide-react';
+import { Copy } from 'lucide-react';
 import { toast } from 'sonner';
 
 /**
- * Kibo UI-inspired composable CodeBlock primitives
+ * Kibo UI-inspired composable CodeBlock primitives with transitions.dev feedback
  */
 export function CodeBlock({ children, className = '' }) {
   return (
@@ -27,6 +27,7 @@ export function CodeBlockHeader({ children, className = '' }) {
 
 export function CodeBlockCopyButton({ value, label = 'Snippet' }) {
   const [copied, setCopied] = useState(false);
+  const [errorShake, setErrorShake] = useState(false);
 
   const handleCopy = async () => {
     try {
@@ -36,7 +37,9 @@ export function CodeBlockCopyButton({ value, label = 'Snippet' }) {
       setTimeout(() => setCopied(false), 1800);
     } catch {
       setCopied(false);
+      setErrorShake(true);
       toast.error('Clipboard access unavailable');
+      setTimeout(() => setErrorShake(false), 400);
     }
   };
 
@@ -44,16 +47,29 @@ export function CodeBlockCopyButton({ value, label = 'Snippet' }) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex h-8 items-center gap-1.5 border border-[var(--border)] bg-[var(--background)] px-2.5 font-mono-tech text-[11px] text-[var(--secondary-text)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--primary-text)] cursor-pointer"
+      className={`inline-flex h-8 items-center gap-1.5 border border-[var(--border)] bg-[var(--background)] px-2.5 font-mono-tech text-[11px] text-[var(--secondary-text)] transition-colors duration-150 hover:border-[var(--accent)] hover:text-[var(--primary-text)] cursor-pointer ${
+        errorShake ? 't-error-shake' : ''
+      }`}
       aria-label={`Copy ${label}`}
     >
       {copied ? (
         <>
-          <Check
-            size={12}
-            className="text-[var(--accent)]"
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 16 16"
+            fill="none"
             aria-hidden="true"
-          />
+            className="text-[var(--accent)]"
+          >
+            <path
+              d="M3 8.5L6.5 12L13 4.5"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="square"
+              className="t-checkmark-path"
+            />
+          </svg>
           <span className="text-[var(--accent)]">Copied</span>
         </>
       ) : (
@@ -65,4 +81,3 @@ export function CodeBlockCopyButton({ value, label = 'Snippet' }) {
     </button>
   );
 }
-

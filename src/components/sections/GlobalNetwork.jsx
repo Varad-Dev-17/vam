@@ -3,6 +3,7 @@ import { TextMorph } from 'torph/react';
 import NumberFlow from '@number-flow/react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import { NETWORK_REGIONS } from '../../data/products';
 
 const NETWORK_PATHS = [
@@ -39,9 +40,7 @@ export function GlobalNetwork() {
           <div className="lg:col-span-7">
             <SectionLabel className="mb-6">03 / MULTI-CLOUD REACH</SectionLabel>
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-              Everywhere
-              <br />
-              starts here.
+              <VerticalCutReveal text={'Everywhere\nstarts here.'} />
             </h2>
           </div>
 
@@ -188,18 +187,29 @@ export function GlobalNetwork() {
           </div>
         </div>
 
-        {/* Fictional Demo Metrics */}
-        <div className="mt-10 grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)] lg:grid-cols-4">
-          {DEMO_STATS.map((stat) => (
-            <div key={stat.label} className="bg-[var(--background)] p-6 sm:p-8">
-              <div className="font-display text-3xl font-semibold tracking-tight text-[var(--primary-text)] sm:text-4xl">
-                {stat.value}
+        {/* Fictional Demo Metrics + Fiber Backbone Photo */}
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+          <div className="grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)]">
+            {DEMO_STATS.map((stat) => (
+              <div key={stat.label} className="flex flex-col justify-center bg-[var(--background)] p-6 sm:p-8">
+                <div className="font-display text-3xl font-semibold tracking-tight text-[var(--primary-text)] sm:text-4xl">
+                  {stat.value}
+                </div>
+                <div className="mt-2 text-sm text-[var(--secondary-text)]">
+                  {stat.label}
+                </div>
               </div>
-              <div className="mt-2 text-sm text-[var(--secondary-text)]">
-                {stat.label}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <figure className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+            <img
+              src="/images/cloud-network-fiber.jpg"
+              alt="High-density enterprise network switch ports with dark braided fiber optic patch cables"
+              decoding="async"
+              className="h-full max-h-[280px] w-full object-cover"
+            />
+          </figure>
         </div>
 
         <p className="mt-4 font-mono-tech text-[11px] text-[var(--muted-text)]">

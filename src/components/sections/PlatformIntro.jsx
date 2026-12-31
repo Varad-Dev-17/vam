@@ -4,6 +4,8 @@ import { motion } from 'motion/react';
 import { TextMorph } from 'torph/react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
+import { LetterSwap } from '../fancy/LetterSwap';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import { PLATFORM_LAYERS } from '../../data/products';
 
 export function PlatformIntro() {
@@ -23,9 +25,7 @@ export function PlatformIntro() {
           <div className="lg:col-span-7">
             <SectionLabel className="mb-6">01 / WHAT VAM DELIVERS</SectionLabel>
             <h2 className="font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.025em] text-[var(--primary-text)]">
-              The cloud should
-              <br />
-              move you forward.
+              <VerticalCutReveal text={'The cloud should\nmove you forward.'} />
             </h2>
           </div>
 
@@ -40,15 +40,26 @@ export function PlatformIntro() {
                 href="#products"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--primary-text)] transition-colors duration-200 hover:text-[var(--accent)]"
               >
-                Explore managed services
+                <LetterSwap label="Explore managed services" />
                 <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* Connected Infrastructure Layers Visualization */}
-        <div className="mt-16 border border-[var(--border)] bg-[var(--surface)]">
+        {/* Architectural Infrastructure Photography */}
+        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <figure className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
+            <img
+              src="/images/infrastructure-rack.jpg"
+              alt="Enterprise server rack blades and fiber optic patch cables in a dark slate data center"
+              decoding="async"
+              className="h-full min-h-[240px] w-full object-cover"
+            />
+          </figure>
+
+          {/* Connected Infrastructure Layers Visualization */}
+          <div className="border border-[var(--border)] bg-[var(--surface)]">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-5 py-3">
             <span className="font-mono-tech text-xs text-[var(--muted-text)]">
               STACK ARCHITECTURE // UNIFIED CONTROL PLANE
@@ -117,6 +128,7 @@ export function PlatformIntro() {
               );
             })}
           </div>
+        </div>
         </div>
       </Container>
     </section>

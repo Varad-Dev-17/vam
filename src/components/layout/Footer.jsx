@@ -1,6 +1,7 @@
 import React from 'react';
 import { Container } from '../ui/Container';
 import { FOOTER_COLUMNS } from '../../data/navigation';
+import { LetterSwap } from '../fancy/LetterSwap';
 
 export function Footer() {
   return (
@@ -20,9 +21,9 @@ export function Footer() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      className="text-sm text-[var(--secondary-text)] transition-colors duration-150 hover:text-[var(--primary-text)]"
+                      className="inline-block text-sm text-[var(--secondary-text)] transition-colors duration-150 hover:text-[var(--primary-text)]"
                     >
-                      {link.label}
+                      <LetterSwap label={link.label} />
                     </a>
                   </li>
                 ))}

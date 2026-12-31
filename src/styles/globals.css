@@ -17,6 +17,13 @@
   --border: #2E3643;
   --border-subtle: rgba(46, 54, 67, 0.78);
   --grid-line: rgba(46, 54, 67, 0.36);
+  --nav-shadow: 0 4px 24px rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(242, 245, 241, 0.06);
+  --nav-link-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  --btn-accent-hover: #beff5c;
+  --btn-accent-shadow: 0 6px 20px -4px rgba(173, 255, 47, 0.28);
+  --btn-accent-ring: 0 0 0 3px rgba(173, 255, 47, 0.16);
+  --btn-sheen: rgba(255, 255, 255, 0.4);
+  --btn-secondary-end: rgba(42, 49, 60, 0.92);
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
@@ -142,11 +149,19 @@ body {
   pointer-events: none;
 }
 
+.nav-scrolled {
+  box-shadow: var(--nav-shadow);
+}
+
+.nav-link-scrolled {
+  filter: drop-shadow(var(--nav-link-shadow));
+}
+
 .btn-anim-secondary .btn-anim-bg {
   background: linear-gradient(
     90deg,
-    rgba(173, 255, 47, 0.14) 0%,
-    rgba(42, 49, 60, 0.92) 100%
+    var(--accent-dim) 0%,
+    var(--btn-secondary-end) 100%
   );
   transform: scaleX(0);
   transform-origin: left center;
@@ -154,11 +169,11 @@ body {
 }
 
 .btn-anim-primary {
-  box-shadow: 0 0 22px -6px rgba(173, 255, 47, 0.45);
+  box-shadow: var(--btn-accent-shadow);
 }
 
 .btn-anim-primary .btn-anim-bg {
-  background: #beff5c;
+  background: var(--btn-accent-hover);
   transform: translateY(100%);
   transition: transform 550ms var(--ease-out);
 }
@@ -167,7 +182,7 @@ body {
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.45) 50%,
+    var(--btn-sheen) 50%,
     transparent 80%
   );
   transform: translateX(-130%) skewX(-18deg);
@@ -209,8 +224,7 @@ body {
   }
 
   .btn-anim-primary:hover {
-    box-shadow: 0 0 0 4px rgba(173, 255, 47, 0.16),
-      0 0 30px -2px rgba(173, 255, 47, 0.55);
+    box-shadow: var(--btn-accent-ring), var(--btn-accent-shadow);
   }
 
   .btn-anim-primary:hover .btn-anim-bg {
@@ -224,7 +238,7 @@ body {
   .btn-anim-secondary:hover {
     border-color: var(--accent);
     color: var(--primary-text);
-    box-shadow: 0 0 0 4px rgba(173, 255, 47, 0.1);
+    box-shadow: var(--btn-accent-ring);
   }
 
   .btn-anim-secondary:hover .btn-anim-bg {
@@ -245,6 +259,68 @@ body {
 
   .btn-anim:hover .btn-anim-clone {
     transform: translateY(0);
+  }
+}
+
+/* transitions.dev primitives */
+.t-dropdown-origin {
+  transform-origin: top center;
+  animation: t-dropdown-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes t-dropdown-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+.t-checkmark-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: t-draw-check 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes t-draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.t-error-shake {
+  animation: t-shake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes t-shake {
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+/* SimpleMarquee with pause-on-hover and pause-on-focus */
+.marquee-track {
+  animation: vam-marquee 28s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:focus-within .marquee-track,
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes vam-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 

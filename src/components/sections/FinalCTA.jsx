@@ -4,6 +4,8 @@ import { toast } from 'sonner';
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 import { Magnetic } from '../ui/MotionPrimitives';
+import { LetterSwap } from '../fancy/LetterSwap';
+import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 
 const SALES_EMAIL = 'sales@vam.example';
 
@@ -47,7 +49,7 @@ export function FinalCTA() {
           </div>
 
           <h2 className="font-display text-[clamp(2.5rem,5.5vw,4.5rem)] font-semibold leading-[1.0] tracking-[-0.03em] text-[var(--primary-text)]">
-            Ready to scale your cloud?
+            <VerticalCutReveal text="Ready to scale your cloud?" />
           </h2>
 
           <p className="mx-auto mt-5 max-w-[46ch] text-base text-[var(--secondary-text)] sm:text-lg">
@@ -62,7 +64,7 @@ export function FinalCTA() {
                 variant="primary"
                 size="lg"
               >
-                Book a discovery call ↗
+                <LetterSwap label="Book a discovery call" /> ↗
               </Button>
             </Magnetic>
             <Button
