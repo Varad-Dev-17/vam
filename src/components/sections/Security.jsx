@@ -1,5 +1,6 @@
 import React from 'react';
 import { Lock } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
 import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
@@ -30,6 +31,7 @@ export function Security() {
             {/* Editorial SRE Operations Photography */}
             <figure className="mt-10 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               <img
+                data-parallax-img
                 src="/images/sre-workspace.jpg"
                 alt="Site reliability engineering dual-monitor workstation displaying network telemetry and topology"
                 decoding="async"
@@ -72,8 +74,16 @@ export function Security() {
           <div className="lg:col-span-7">
             <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] sm:grid-cols-2">
               {SECURITY_CAPABILITIES.map((cap, idx) => (
-                <div
+                <motion.div
                   key={cap.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 'some', margin: '80px 0px 80px 0px' }}
+                  transition={{
+                    duration: 0.45,
+                    delay: idx * 0.06,
+                    ease: [0.16, 1, 0.3, 1],
+                  }}
                   className="bg-[var(--surface)] p-6 transition-colors duration-200 hover:bg-[var(--surface-elevated)] sm:p-7"
                 >
                   <div className="flex items-center justify-between font-mono-tech text-xs text-[var(--muted-text)]">
@@ -86,7 +96,7 @@ export function Security() {
                   <p className="mt-2 text-sm leading-relaxed text-[var(--secondary-text)]">
                     {cap.description}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>

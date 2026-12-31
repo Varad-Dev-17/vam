@@ -140,6 +140,7 @@ export function DeveloperExperience() {
             {/* Minimalist Engineering Desk Photography */}
             <figure className="mt-8 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
               <img
+                data-parallax-img
                 src="/images/devops-terminal-desk.jpg"
                 alt="Dark anodized aluminum mechanical keyboard and trackpad on a matte slate engineering desk"
                 decoding="async"

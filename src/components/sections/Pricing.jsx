@@ -1,5 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
+import { motion } from 'motion/react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
 import { Button } from '../ui/Button';
@@ -34,6 +35,7 @@ export function Pricing() {
         {/* Principal Architecture Studio Photography */}
         <figure className="mb-10 overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
           <img
+            data-parallax-img
             src="/images/architecture-team.jpg"
             alt="Two cloud engineers reviewing multi-cloud network topology on a studio display"
             decoding="async"
@@ -43,9 +45,17 @@ export function Pricing() {
 
         {/* Editorial Engagement Comparison Grid */}
         <div className="grid grid-cols-1 gap-px border border-[var(--border)] bg-[var(--border)] lg:grid-cols-3">
-          {ENGAGEMENT_MODELS.map((model) => (
-            <div
+          {ENGAGEMENT_MODELS.map((model, idx) => (
+            <motion.div
               key={model.id}
+              initial={{ opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 'some', margin: '80px 0px 80px 0px' }}
+              transition={{
+                duration: 0.5,
+                delay: idx * 0.08,
+                ease: [0.16, 1, 0.3, 1],
+              }}
               className={`flex flex-col justify-between p-7 sm:p-9 ${
                 model.highlighted
                   ? 'bg-[var(--surface-elevated)]'
@@ -109,7 +119,7 @@ export function Pricing() {
                   {model.cta} ↗
                 </Button>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </Container>

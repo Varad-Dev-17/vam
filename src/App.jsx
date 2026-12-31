@@ -62,20 +62,71 @@ export function App() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      const sections = gsap.utils.toArray('[data-reveal]');
-      sections.forEach((section) => {
-        gsap.from(section, {
-          y: 16,
-          duration: 0.6,
-          ease: 'power2.out',
-          clearProps: 'transform',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 92%',
-            once: true,
-          },
+      const animatedNodes = new WeakSet();
+
+      const setupScrollAnimations = () => {
+        const sections = gsap.utils.toArray('[data-reveal]');
+        sections.forEach((section) => {
+          if (animatedNodes.has(section)) return;
+          animatedNodes.add(section);
+
+          gsap.fromTo(
+            section,
+            { y: 36, opacity: 0.15 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.75,
+              ease: 'power3.out',
+              immediateRender: false,
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: section,
+                start: 'top 90%',
+                once: true,
+              },
+            }
+          );
         });
-      });
+
+        const images = gsap.utils.toArray('[data-parallax-img]');
+        images.forEach((img) => {
+          if (animatedNodes.has(img)) return;
+          animatedNodes.add(img);
+
+          gsap.fromTo(
+            img,
+            { scale: 1.07, yPercent: -3 },
+            {
+              scale: 1.07,
+              yPercent: 3,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: img,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 0.6,
+              },
+            }
+          );
+        });
+      };
+
+      setupScrollAnimations();
+
+      const mainEl = document.querySelector('main');
+      let observer;
+      if (mainEl) {
+        observer = new MutationObserver(() => {
+          setupScrollAnimations();
+          ScrollTrigger.refresh();
+        });
+        observer.observe(mainEl, { childList: true, subtree: true });
+      }
+
+      return () => {
+        if (observer) observer.disconnect();
+      };
     });
 
     return () => {

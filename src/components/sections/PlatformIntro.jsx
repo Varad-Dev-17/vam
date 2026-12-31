@@ -51,6 +51,7 @@ export function PlatformIntro() {
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <figure className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
             <img
+              data-parallax-img
               src="/images/infrastructure-rack.jpg"
               alt="Enterprise server rack blades and fiber optic patch cables in a dark slate data center"
               decoding="async"

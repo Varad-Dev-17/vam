@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { TextMorph } from 'torph/react';
 import NumberFlow from '@number-flow/react';
+import { motion } from 'motion/react';
 import { Container } from '../ui/Container';
 import { SectionLabel } from '../ui/SectionLabel';
 import { VerticalCutReveal } from '../fancy/VerticalCutReveal';
 import { NETWORK_REGIONS } from '../../data/products';
+import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 const NETWORK_PATHS = [
   ['us-west-1', 'us-east-1'],
@@ -17,6 +19,22 @@ const NETWORK_PATHS = [
   ['us-west-1', 'ap-northeast-1'],
 ];
 
+// Minimal geometric continent silhouettes in 100x50 viewBox
+const CONTINENT_PATHS = [
+  // North America
+  'M 9 11 L 24 8 L 31 14 L 27 22 L 21 25 L 15 21 L 11 16 Z',
+  // South America
+  'M 25 27 L 34 28 L 38 35 L 33 44 L 28 45 L 26 35 Z',
+  // Europe
+  'M 44 10 L 56 9 L 58 16 L 52 19 L 45 17 Z',
+  // Africa
+  'M 45 20 L 56 20 L 60 28 L 54 39 L 48 38 L 44 28 Z',
+  // Asia
+  'M 58 9 L 83 10 L 89 18 L 84 26 L 74 29 L 64 25 L 59 17 Z',
+  // Australia
+  'M 80 33 L 91 33 L 93 41 L 84 43 L 79 38 Z',
+];
+
 const DEMO_STATS = [
   { value: '30+', label: 'Supported cloud regions' },
   { value: '150+', label: 'Global edge PoPs' },
@@ -26,6 +44,7 @@ const DEMO_STATS = [
 
 export function GlobalNetwork() {
   const [selectedCode, setSelectedCode] = useState('eu-central-1');
+  const reducedMotion = useReducedMotion();
   const activeRegion =
     NETWORK_REGIONS.find((r) => r.code === selectedCode) || NETWORK_REGIONS[0];
 
@@ -88,8 +107,22 @@ export function GlobalNetwork() {
               role="img"
               aria-label="Global network backbone topology map showing connected cloud regions"
             >
-              {/* Connection arcs */}
-              {NETWORK_PATHS.map(([fromCode, toCode]) => {
+              {/* Subtle Continent Silhouettes */}
+              <g aria-hidden="true">
+                {CONTINENT_PATHS.map((d, idx) => (
+                  <path
+                    key={idx}
+                    d={d}
+                    fill="var(--surface)"
+                    fillOpacity="0.65"
+                    stroke="var(--border)"
+                    strokeWidth="0.18"
+                  />
+                ))}
+              </g>
+
+              {/* Connection arcs & live data pulses */}
+              {NETWORK_PATHS.map(([fromCode, toCode], idx) => {
                 const from = NETWORK_REGIONS.find((r) => r.code === fromCode);
                 const to = NETWORK_REGIONS.find((r) => r.code === toCode);
                 if (!from || !to) return null;
@@ -100,18 +133,29 @@ export function GlobalNetwork() {
                 const ty = to.y * 0.5;
                 const mx = (fx + tx) / 2;
                 const my = Math.min(fy, ty) - 4.5;
+                const pathD = `M ${fx} ${fy} Q ${mx} ${my} ${tx} ${ty}`;
                 const isHighlighted =
                   fromCode === selectedCode || toCode === selectedCode;
 
                 return (
-                  <path
-                    key={`${fromCode}-${toCode}`}
-                    d={`M ${fx} ${fy} Q ${mx} ${my} ${tx} ${ty}`}
-                    fill="none"
-                    stroke={isHighlighted ? '#ADFF2F' : '#2E3643'}
-                    strokeOpacity={isHighlighted ? 0.78 : 0.9}
-                    strokeWidth={isHighlighted ? 0.28 : 0.18}
-                  />
+                  <g key={`${fromCode}-${toCode}`}>
+                    <path
+                      d={pathD}
+                      fill="none"
+                      stroke={isHighlighted ? 'var(--accent)' : 'var(--border)'}
+                      strokeOpacity={isHighlighted ? 0.85 : 0.9}
+                      strokeWidth={isHighlighted ? 0.28 : 0.18}
+                    />
+                    {isHighlighted && !reducedMotion && (
+                      <circle r="0.42" fill="var(--accent)">
+                        <animateMotion
+                          dur={`${2.2 + (idx % 3) * 0.4}s`}
+                          repeatCount="indefinite"
+                          path={pathD}
+                        />
+                      </circle>
+                    )}
+                  </g>
                 );
               })}
 
@@ -120,6 +164,7 @@ export function GlobalNetwork() {
                 const cx = region.x;
                 const cy = region.y * 0.5;
                 const isSelected = region.code === selectedCode;
+                const alignLeft = region.code === 'eu-west-2';
 
                 return (
                   <g
@@ -130,25 +175,21 @@ export function GlobalNetwork() {
                     <circle
                       cx={cx}
                       cy={cy}
-                      r={isSelected ? 1.5 : 1.0}
-                      fill={isSelected ? '#ADFF2F' : '#848E9E'}
+                      r={isSelected ? 1.65 : 1.0}
+                      fill={isSelected ? 'var(--accent)' : 'var(--muted-text)'}
                       fillOpacity={isSelected ? 0.22 : 0.15}
                     />
                     <circle
                       cx={cx}
                       cy={cy}
-                      r={isSelected ? 0.55 : 0.38}
-                      fill={isSelected ? '#ADFF2F' : '#F2F5F1'}
+                      r={isSelected ? 0.58 : 0.38}
+                      fill={isSelected ? 'var(--accent)' : 'var(--primary-text)'}
                     />
                     <text
-                      x={cx + 1.1}
-                      y={
-                        region.code === 'eu-west-2' ||
-                        region.code === 'eu-central-1'
-                          ? cy + 2.2
-                          : cy + 0.35
-                      }
-                      fill={isSelected ? '#ADFF2F' : '#B4BCC9'}
+                      x={alignLeft ? cx - 1.2 : cx + 1.1}
+                      y={region.code === 'eu-central-1' ? cy + 1.4 : cy + 0.35}
+                      textAnchor={alignLeft ? 'end' : 'start'}
+                      fill={isSelected ? 'var(--accent)' : 'var(--secondary-text)'}
                       fontSize="1.65"
                       fontFamily="JetBrains Mono, monospace"
                     >
@@ -169,16 +210,23 @@ export function GlobalNetwork() {
                   key={region.code}
                   type="button"
                   onClick={() => setSelectedCode(region.code)}
-                  className={`border-b border-r border-[var(--border)] px-3.5 py-3 text-left transition-colors duration-150 cursor-pointer lg:border-b-0 last:border-r-0 ${
+                  className={`relative border-b border-r border-[var(--border)] px-3.5 py-3 text-left transition-colors duration-150 cursor-pointer lg:border-b-0 last:border-r-0 ${
                     isSelected
-                      ? 'bg-[var(--surface-elevated)] text-[var(--primary-text)]'
+                      ? 'text-[var(--primary-text)]'
                       : 'bg-[var(--surface)] text-[var(--secondary-text)] hover:bg-[var(--surface-elevated)]/60'
                   }`}
                 >
-                  <div className="font-mono-tech text-[11px] text-[var(--accent)]">
+                  {isSelected && (
+                    <motion.span
+                      layoutId="network-region-highlight"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="pointer-events-none absolute inset-0 bg-[var(--surface-elevated)]"
+                    />
+                  )}
+                  <div className="relative z-10 font-mono-tech text-[11px] text-[var(--accent)]">
                     {region.code}
                   </div>
-                  <div className="mt-0.5 truncate text-xs font-medium">
+                  <div className="relative z-10 mt-0.5 truncate text-xs font-medium">
                     {region.city}
                   </div>
                 </button>
@@ -191,7 +239,10 @@ export function GlobalNetwork() {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <div className="grid grid-cols-2 gap-px border border-[var(--border)] bg-[var(--border)]">
             {DEMO_STATS.map((stat) => (
-              <div key={stat.label} className="flex flex-col justify-center bg-[var(--background)] p-6 sm:p-8">
+              <div
+                key={stat.label}
+                className="flex flex-col justify-center bg-[var(--background)] p-6 sm:p-8"
+              >
                 <div className="font-display text-3xl font-semibold tracking-tight text-[var(--primary-text)] sm:text-4xl">
                   {stat.value}
                 </div>
@@ -204,6 +255,7 @@ export function GlobalNetwork() {
 
           <figure className="overflow-hidden border border-[var(--border)] bg-[var(--surface)]">
             <img
+              data-parallax-img
               src="/images/cloud-network-fiber.jpg"
               alt="High-density enterprise network switch ports with dark braided fiber optic patch cables"
               decoding="async"
@@ -220,4 +272,3 @@ export function GlobalNetwork() {
     </section>
   );
 }
-

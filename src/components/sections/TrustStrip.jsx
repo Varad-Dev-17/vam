@@ -7,6 +7,7 @@ export function TrustStrip() {
   return (
     <section
       aria-label="Supported cloud platforms"
+      data-reveal
       className="border-b border-[var(--border)] bg-[var(--background)] py-10 sm:py-12"
     >
       <Container>
