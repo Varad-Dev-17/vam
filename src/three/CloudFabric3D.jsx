@@ -47,42 +47,42 @@ const CLOUD_NODES = [
     id: 'aws',
     label: 'AWS',
     detail: 'EKS, EC2, RDS & Multi-Account Landing Zones',
-    pos: [1.75, 0.85, 0.45],
+    pos: [2.15, 0.35, 0.0],
     accent: true,
   },
   {
     id: 'azure',
     label: 'Azure',
     detail: 'AKS, Azure VNet, Entra ID & Enterprise Governance',
-    pos: [-1.75, 0.65, 0.6],
+    pos: [1.08, -0.35, 1.86],
     accent: false,
   },
   {
     id: 'gcp',
     label: 'Google Cloud',
     detail: 'GKE, Cloud SQL, BigQuery & Global Load Balancing',
-    pos: [0.25, -1.65, 0.75],
+    pos: [-1.08, 0.35, 1.86],
     accent: true,
   },
   {
     id: 'k8s',
     label: 'Kubernetes',
     detail: 'Production Cluster Ops, GitOps & Auto-Scaling',
-    pos: [-1.25, -1.0, -1.1],
+    pos: [-2.15, -0.35, 0.0],
     accent: false,
   },
   {
     id: 'terraform',
     label: 'Terraform',
     detail: 'Repeatable Infrastructure as Code & Drift Control',
-    pos: [1.35, -0.85, -1.05],
+    pos: [-1.08, 0.35, -1.86],
     accent: true,
   },
   {
     id: 'cloudflare',
     label: 'Cloudflare',
     detail: 'Global Anycast Edge, WAF & DDoS Mitigation',
-    pos: [-0.05, 1.7, -0.65],
+    pos: [1.08, -0.35, -1.86],
     accent: false,
   },
 ];
@@ -90,7 +90,7 @@ const CLOUD_NODES = [
 function CameraRig({ reducedMotion }) {
   const { camera } = useThree();
   const pointer = useRef({ x: 0, y: 0 });
-  const target = useRef(new THREE.Vector3(0, 0, 5.9));
+  const target = useRef(new THREE.Vector3(0, 1.95, 4.35));
 
   useEffect(() => {
     const onMove = (e) => {
@@ -103,9 +103,9 @@ function CameraRig({ reducedMotion }) {
   }, [reducedMotion]);
 
   useFrame((_, delta) => {
-    const mx = reducedMotion ? 0 : pointer.current.x * 0.42;
-    const my = reducedMotion ? 0 : pointer.current.y * 0.28;
-    target.current.set(mx, my, 5.9);
+    const mx = reducedMotion ? 0 : pointer.current.x * 0.38;
+    const my = reducedMotion ? 0 : pointer.current.y * 0.22;
+    target.current.set(mx, 1.95 + my, 4.35);
     camera.position.lerp(target.current, 1 - Math.exp(-3.5 * Math.min(delta, 0.05)));
     camera.lookAt(0, 0, 0);
   });
@@ -137,7 +137,7 @@ function ConstellationScene({ reducedMotion, selectedId, onSelect }) {
         ...node,
         curve,
         geometry,
-        speed: 0.3 + (idx % 3) * 0.09,
+        speed: 0.78 + (idx % 3) * 0.18,
         offset: idx * 0.17,
       };
     });
@@ -149,21 +149,21 @@ function ConstellationScene({ reducedMotion, selectedId, onSelect }) {
     const dt = Math.min(delta, 0.05);
 
     if (outerGroupRef.current) {
-      outerGroupRef.current.rotation.y += dt * 0.18;
-      outerGroupRef.current.rotation.x = Math.sin(t * 0.3) * 0.1;
+      outerGroupRef.current.rotation.y += dt * 0.65;
+      outerGroupRef.current.rotation.x = Math.sin(t * 0.75) * 0.06;
     }
 
     if (coreRef.current) {
-      coreRef.current.rotation.y -= dt * 0.4;
-      coreRef.current.rotation.z += dt * 0.22;
+      coreRef.current.rotation.y -= dt * 1.1;
+      coreRef.current.rotation.z += dt * 0.65;
     }
 
     if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += dt * 0.26;
+      ring1Ref.current.rotation.z += dt * 0.75;
     }
 
     if (ring2Ref.current) {
-      ring2Ref.current.rotation.z -= dt * 0.2;
+      ring2Ref.current.rotation.z -= dt * 0.6;
     }
 
     routes.forEach((route, i) => {
@@ -174,14 +174,14 @@ function ConstellationScene({ reducedMotion, selectedId, onSelect }) {
       }
       const nodeMesh = nodeRefs.current[i];
       if (nodeMesh) {
-        nodeMesh.rotation.y += dt * 0.55;
-        nodeMesh.rotation.x += dt * 0.35;
+        nodeMesh.rotation.y += dt * 1.4;
+        nodeMesh.rotation.x += dt * 0.95;
       }
     });
   });
 
   return (
-    <group ref={outerGroupRef}>
+    <group ref={outerGroupRef} position={[0, 0.25, 0]}>
       {/* Central VAM. Control Plane Core */}
       <group ref={coreRef}>
         <mesh>
@@ -206,12 +206,12 @@ function ConstellationScene({ reducedMotion, selectedId, onSelect }) {
 
       {/* Precision Orbital Rings */}
       <mesh ref={ring1Ref} rotation={[Math.PI / 2.6, 0.3, 0]}>
-        <torusGeometry args={[1.62, 0.008, 8, 96]} />
-        <meshBasicMaterial color="#2E3643" transparent opacity={0.85} />
+        <torusGeometry args={[1.62, 0.011, 8, 96]} />
+        <meshBasicMaterial color="#4A5568" transparent opacity={0.65} />
       </mesh>
       <mesh ref={ring2Ref} rotation={[-Math.PI / 3.2, -0.4, 0.2]}>
-        <torusGeometry args={[2.12, 0.007, 8, 96]} />
-        <meshBasicMaterial color="#ADFF2F" transparent opacity={0.25} />
+        <torusGeometry args={[2.12, 0.01, 8, 96]} />
+        <meshBasicMaterial color="#ADFF2F" transparent opacity={0.42} />
       </mesh>
 
       {/* Orbiting Multi-Cloud Nodes & Labels */}
@@ -317,7 +317,7 @@ export function CloudFabric3D() {
         <div className="relative flex-1 min-h-0">
           <Canvas
             dpr={[1, 2]}
-            camera={{ position: [0, 0, 5.9], fov: 42 }}
+            camera={{ position: [0, 1.95, 4.35], fov: 48 }}
             frameloop={isVisible ? 'always' : 'never'}
             gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
           >
@@ -336,12 +336,12 @@ export function CloudFabric3D() {
         </div>
 
         {/* Active provider readout strip */}
-        <div className="mx-auto mt-2 flex w-full max-w-[460px] items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)]/90 px-4 py-2.5 font-mono-tech text-xs backdrop-blur-sm">
-          <span className="flex items-center gap-2 text-[var(--accent)]">
+        <div className="mx-auto mt-2 flex w-full flex-col gap-1 border border-[var(--border)] bg-[var(--surface)]/95 px-4 py-3 font-mono-tech text-xs backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+          <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-[var(--accent)]">
             <span className="h-1.5 w-1.5 bg-[var(--accent)]" />
             {activeNode.label}
           </span>
-          <span className="truncate text-[var(--secondary-text)]">
+          <span className="text-[var(--secondary-text)] sm:text-right">
             {activeNode.detail}
           </span>
         </div>

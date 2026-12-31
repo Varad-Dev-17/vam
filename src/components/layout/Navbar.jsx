@@ -5,7 +5,7 @@ import { NAV_LINKS } from '../../data/navigation';
 import { Container } from '../ui/Container';
 import { Button } from '../ui/Button';
 
-export function Navbar() {
+export function Navbar({ logoReady = true }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -44,7 +44,19 @@ export function Navbar() {
           className="font-display text-xl font-bold tracking-tight text-[var(--primary-text)]"
           aria-label="VAM. Home"
         >
-          VAM<span className="text-[var(--accent)]">.</span>
+          {logoReady ? (
+            <motion.span
+              layoutId="vam-brand-logo"
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              className="inline-block"
+            >
+              VAM<span className="text-[var(--accent)]">.</span>
+            </motion.span>
+          ) : (
+            <span className="inline-block opacity-0">
+              VAM<span>.</span>
+            </span>
+          )}
         </a>
 
         {/* Center: Primary Navigation */}

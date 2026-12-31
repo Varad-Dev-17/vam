@@ -23,20 +23,11 @@ export function Hero() {
         aria-hidden="true"
         className="bg-tech-grid pointer-events-none absolute inset-0 opacity-35"
       />
-      {/* Halogen ambient radial glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(640px circle at 86% 16%, rgba(173, 255, 47, 0.13), transparent 65%)',
-        }}
-      />
 
       <Container className="relative z-10 py-10 lg:py-0">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-6">
-          {/* Left 45–50%: Editorial Typography & Actions */}
-          <div className="flex flex-col items-start lg:col-span-6 lg:pr-6">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-4">
+          {/* Left 42%: Editorial Typography & Actions */}
+          <div className="flex flex-col items-start lg:col-span-5 lg:pr-2">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -97,12 +88,12 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right 50–55%: Interactive 3D Multi-Cloud Compute Lattice */}
+          {/* Right 58%: Interactive 3D Multi-Cloud Compute Lattice */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-            className="relative flex h-[360px] w-full items-center justify-center sm:h-[440px] lg:col-span-6 lg:h-[580px]"
+            className="relative flex h-[400px] w-full items-center justify-center sm:h-[480px] lg:col-span-7 lg:-mt-6 lg:h-[600px]"
           >
             <CloudFabric3D />
           </motion.div>

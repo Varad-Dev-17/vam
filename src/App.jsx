@@ -1,11 +1,12 @@
-import React, { Suspense, lazy, useEffect } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { MotionConfig } from 'motion/react';
+import { LayoutGroup, MotionConfig } from 'motion/react';
 import { Toaster } from 'sonner';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
+import { Preloader } from './components/ui/Preloader';
 import { Hero } from './components/sections/Hero';
 import { TrustStrip } from './components/sections/TrustStrip';
 import { PlatformIntro } from './components/sections/PlatformIntro';
@@ -42,6 +43,7 @@ function SectionFallback() {
 
 export function App() {
   const reducedMotion = useReducedMotion();
+  const [preloaderDone, setPreloaderDone] = useState(reducedMotion);
 
   useEffect(() => {
     if (reducedMotion) return undefined;
@@ -138,20 +140,22 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[var(--background)] text-[var(--primary-text)]">
-      <Toaster
-        theme="dark"
-        position="bottom-right"
-        toastOptions={{
-          style: {
-            background: '#1F242D',
-            border: '1px solid #2E3643',
-            color: '#F2F5F1',
-            borderRadius: '12px',
-          },
-        }}
-      />
-      <Navbar />
+      <LayoutGroup>
+        <div className="min-h-screen bg-[var(--background)] text-[var(--primary-text)]">
+          <Toaster
+            theme="dark"
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: '#1F242D',
+                border: '1px solid #2E3643',
+                color: '#F2F5F1',
+                borderRadius: '12px',
+              },
+            }}
+          />
+          <Preloader onComplete={() => setPreloaderDone(true)} />
+          <Navbar logoReady={preloaderDone} />
       <main>
         <Hero />
         <TrustStrip />
@@ -168,8 +172,9 @@ export function App() {
         <Pricing />
         <FinalCTA />
       </main>
-      <Footer />
-      </div>
+          <Footer />
+        </div>
+      </LayoutGroup>
     </MotionConfig>
   );
 }
